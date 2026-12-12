@@ -96,25 +96,6 @@ body {
   transform: translate(-50%, -50%);
 }
 
-/* Intro already played this session: start in the corner, no centred flash. */
-.intro-seen .site-logo[data-centered="true"] {
-  top: 20px;
-  left: 20px;
-  width: 110px;
-  transform: none;
-}
-@media (min-width: 640px) {
-  .intro-seen .site-logo[data-centered="true"] {
-    top: 30px;
-    left: 30px;
-    width: 150px;
-  }
-}
-
-/* ---------- Preloader ---------- */
-.intro-seen .preloader {
-  display: none;
-}
 
 /* ---------- Hero initial (pre-animation) state ---------- */
 .hero-shutter {
@@ -160,6 +141,27 @@ body {
   100% {
     transform: scaleY(0);
     transform-origin: bottom;
+  }
+}
+
+/* Portfolio strips: one-time sideways nudge + swipe arrow (mobile) */
+@keyframes strip-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  40%,
+  55% {
+    transform: translateX(-22vw);
+  }
+}
+@keyframes swipe-hint {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
   }
 }
 

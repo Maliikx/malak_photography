@@ -6,7 +6,6 @@ import { markAppReady } from "@/lib/appReady";
 import sessions from "@/app/data/sessions";
 import { SIZES } from "@/app/data/photos";
 
-const SEEN_KEY = "mp-intro-seen";
 const MIN_MS = 1200; // long enough for the signature to draw, short enough to feel instant
 const MAX_MS = 6000; // never hold people hostage on a slow connection
 
@@ -67,15 +66,8 @@ export default function Preloader() {
 
   useEffect(() => {
     const root = rootRef.current;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {}
-
-    if (seen || !root) {
-      if (root) root.style.display = "none";
+    if (!root) {
       markAppReady();
-      warmUp();
       return;
     }
 
@@ -107,9 +99,6 @@ export default function Preloader() {
           onComplete: () => {
             root.style.display = "none";
             html.style.overflow = "";
-            try {
-              sessionStorage.setItem(SEEN_KEY, "1");
-            } catch {}
             warmUp();
           },
         })

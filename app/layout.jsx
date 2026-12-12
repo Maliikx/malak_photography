@@ -25,16 +25,9 @@ export const viewport = {
   themeColor: "#000000",
 };
 
-// Runs before first paint: if the intro already played in this tab session,
-// hide the preloader immediately instead of flashing it.
-const introScript = `try{if(sessionStorage.getItem('mp-intro-seen')==='1')document.documentElement.classList.add('intro-seen')}catch(e){}`;
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
-      </head>
+    <html lang="en">
       <body className={`${inter.className} antialiased`}>
         <a
           href="#content"

@@ -1,20 +1,10 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import sessions, { categories } from "../data/sessions";
-import { SIZES } from "../data/photos";
 import AnimatedLine from "@/components/AnimatedLine";
-import Reveal from "@/components/Reveal";
+import AlbumStrip from "./AlbumStrip";
 
-// Editorial rhythm for the 5-photo preview strip on larger screens.
-const STRIP = [
-  "lg:w-[15%] lg:mt-24",
-  "lg:w-[19%]",
-  "lg:w-[24%] lg:mt-10",
-  "lg:w-[13%] lg:mt-40",
-  "lg:w-[19%] lg:mt-4",
-];
 
 export default function PortfolioList() {
   const router = useRouter();
@@ -73,28 +63,7 @@ export default function PortfolioList() {
                 </Link>
               </div>
 
-              <Link
-                href={`/portfolio/${session.id}`}
-                aria-label={`Open album ${session.title}`}
-                className="group/strip -mx-5 sm:-mx-10 lg:mx-0 px-5 sm:px-10 lg:px-0 flex gap-3 sm:gap-4 lg:justify-between overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar"
-              >
-                {session.images.slice(0, 5).map((img, i) => (
-                  <Reveal
-                    key={i}
-                    delay={i * 80}
-                    className={`relative shrink-0 w-[58vw] sm:w-[34vw] ${STRIP[i]} aspect-[2/3] snap-start border-4 border-white bg-white overflow-hidden lg:transition-opacity lg:group-hover/strip:opacity-60 lg:hover:!opacity-100`}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes={SIZES.strip}
-                      placeholder="blur"
-                      className="object-cover transition-transform duration-700 ease-out-expo group-hover/strip:scale-[1.03]"
-                    />
-                  </Reveal>
-                ))}
-              </Link>
+              <AlbumStrip session={session} />
             </article>
           );
         })}

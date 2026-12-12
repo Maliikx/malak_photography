@@ -38,8 +38,8 @@ function Frame() {
   // then flies into the corner the moment loading finishes, on every page.
   useEffect(() => {
     const el = logoRef.current;
-    const intro = !isAppReady() && el.dataset.centered === "true" &&
-      !document.documentElement.classList.contains("intro-seen");
+    // Every full page load plays the intro; client-side navigation keeps the frame mounted.
+    const intro = !isAppReady();
 
     // Swap the server-rendered centred CSS for equivalent GSAP values.
     el.removeAttribute("data-centered");
