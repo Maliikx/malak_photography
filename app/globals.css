@@ -1,53 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-accent: oklch(82.8% 0.189 84.429); /* amber-400, the brand yellow */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
-body{
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
   background: #000;
   color: #fff;
 }
 
-.transition-overlay{
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100svh;
-  display: flex;
-  pointer-events: none; 
-  z-index: 2;
+::selection {
+  background: var(--color-accent);
+  color: #000;
 }
 
-.transition-el{
-  flex: 1;
-  height: 100%;
-  width: 100%;
-  background-color: oklch(82.8% 0.189 84.429);
-  transform: rotate(0);
-  transform-origin: top right;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-.logo-overlay{
+/* Shared page gutter: everything except the full-bleed hero uses it. */
+@utility page {
+  padding-inline: 1.25rem;
+  padding-top: 8rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 64rem) {
+    padding-inline: 7rem;
+    padding-top: 9rem;
+  }
+}
+
+/* Small "(Label)" section eyebrows used across the site */
+@utility eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.6);
+}
+
+/* ---------- Signature logo: drawn with pure CSS so it animates from the
+   very first paint, before any JavaScript has loaded. ---------- */
+.signature path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill: transparent;
+  animation:
+    sig-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    sig-fill 0.5s ease 1s forwards;
+}
+@keyframes sig-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sig-fill {
+  to {
+    fill: #fff;
+  }
+}
+
+/* The logo sits centred during the intro and on top of the home hero.
+   This server-rendered state is swapped for GSAP transforms on mount. */
+.site-logo {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100svh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: oklch(82.8% 0.189 84.429);
-  pointer-events: none; 
+  top: 20px;
+  left: 20px;
+  width: 110px;
+  pointer-events: none;
+  will-change: transform, width;
+  filter: drop-shadow(0 2px 18px rgb(0 0 0 / 0.45));
+}
+@media (min-width: 640px) {
+  .site-logo {
+    top: 30px;
+    left: 30px;
+    width: 150px;
+  }
+}
+.site-logo[data-centered="true"] {
+  top: 50%;
+  left: 50%;
+  width: min(760px, 80vw);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Preloader ---------- */
+.intro-seen .preloader {
+  display: none;
+}
+
+/* ---------- Hero initial (pre-animation) state ---------- */
+.hero-shutter {
+  clip-path: inset(50% 0 50% 0);
+}
+.hero-line > * {
+  display: block;
+  transform: translateY(110%);
+}
+.hero-fade {
   opacity: 0;
 }
 
-.logo-container{
-  width: 200px;
-  height: 200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes segment {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* ---------- Scroll reveal (see components/Reveal.jsx) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 1.1s var(--ease-out-expo);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hide scrollbars on horizontal strips while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

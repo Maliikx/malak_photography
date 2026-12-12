@@ -1,94 +1,60 @@
-"use client";
-import { useParams } from "next/navigation";
-import Image from "next/image";
-import allPicsData from "../../data/allPicsData";
-import CircularGallery from "@/components/CircularGallery";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import sessions, { getSession } from "../../data/sessions";
+import AlbumGallery from "./AlbumGallery";
 import AnimatedLine from "@/components/AnimatedLine";
 
-gsap.registerPlugin(ScrollTrigger);
-export default function SessionGallery() {
-  const imageRef = useRef([]);
-  const sizes = [20, 40, 30, 25, 15, 30, 15]
-  const params = useParams();
-  const sessionId = params?.sessionId;
+export const dynamicParams = false;
 
-  //TODO: animation refinement
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      session.images.forEach((_, i) => {
+export function generateStaticParams() {
+  return sessions.map((s) => ({ sessionId: s.id }));
+}
 
-          gsap.to(
-            imageRef.current[i],
+export async function generateMetadata({ params }) {
+  const { sessionId } = await params;
+  const session = getSession(sessionId);
+  if (!session) return {};
+  return {
+    title: session.title,
+    description: `${session.title}: a ${session.category} session by Malak Photography.`,
+    openGraph: { images: [session.cover.src.src] },
+  };
+}
 
-            {
-              opacity: 1,
+export default async function SessionPage({ params }) {
+  const { sessionId } = await params;
+  const session = getSession(sessionId);
+  if (!session) notFound();
 
-              duration: 1.2,
-              ease: "power2.out",
-              delay: 0.2, // Initial delay for the session
-              scrollTrigger: {
-                trigger: imageRef.current[i], // Trigger on the session container
-                start: "top 80%", // Start when session top hits 80% from viewport top
-                end: "top 20%",
-                // markers: true, // Uncomment for debugging
-              },
-            }
-          );
-         
-      });
-    });
-
-    ScrollTrigger.refresh(); // Refresh triggers after setup
-
-    return () => {  
-      ctx.revert();
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, []);
-  
-  if (!sessionId) return <p>Loading...</p>;
-
-  const session = allPicsData.find((s) => s.id === String(sessionId));
-
-  if (!session) {
-    return <p>Session not found</p>;
-  }
+  const i = sessions.indexOf(session);
+  const prev = sessions[(i - 1 + sessions.length) % sessions.length];
+  const next = sessions[(i + 1) % sessions.length];
 
   return (
-    <div className="py-2 md:pt-16  min-h-screen ">
-      
-      {/* <div className="absolute z-10 backdrop-blur-lg w-screen h-screen bg-amber-200/25"></div> */}
-      <div className="flex flex-col gap-5 pb-20  ">
-        <AnimatedLine/>
-        <h1 className="text-xl font-bold ">{session.title}</h1>
-      </div>
-      {/* <div className=" sticky top-0 h-[50vh]">
-  <CircularGallery items={session.data} bend={0} textColor="#ffffff" borderRadius={0} scrollEase={0.02} scrollSpeed={0.1} />
-</div> */}
-      <div className="flex flex-wrap gap-x-40 gap-y-150 justify-center items-start">
+    <div className="page">
+      <header className="flex flex-col gap-6 mb-14 lg:mb-20">
+        <Link href="/portfolio" className="eyebrow hover:text-white w-fit">
+          ← All work
+        </Link>
+        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-light uppercase leading-none">{session.title}</h1>
+        <p className="text-xs uppercase tracking-[0.18em] text-white/55">
+          {session.category} · {session.images.length} photos
+        </p>
+        <AnimatedLine />
+      </header>
 
+      <AlbumGallery images={session.images} title={session.title} />
 
-        {session.images.map((img, i) => (
-          <div
-            key={i}
-            style={{width: `calc(1vw * ${sizes[i]})`}}
-            className=" relative border-5  bg-white  aspect-[3/4.5] overflow-hidden  shadow group"
-          >
-            <Image
-            ref={ref => imageRef.current[i]= ref}
-              src={img}
-              alt={`Photo ${i + 1}`}
-              fill
-              style={{ objectFit: "cover",  }}
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="Photo opacity-0"
-            />
-          </div>
-        ))}
-      </div>
+      <nav aria-label="More albums" className="mt-24 grid grid-cols-2 gap-6 border-t border-white/20 pt-8">
+        <Link href={`/portfolio/${prev.id}`} className="group flex flex-col gap-1">
+          <span className="eyebrow">← Previous</span>
+          <span className="text-xl sm:text-3xl uppercase group-hover:text-accent transition-colors">{prev.title}</span>
+        </Link>
+        <Link href={`/portfolio/${next.id}`} className="group flex flex-col gap-1 items-end text-right">
+          <span className="eyebrow">Next →</span>
+          <span className="text-xl sm:text-3xl uppercase group-hover:text-accent transition-colors">{next.title}</span>
+        </Link>
+      </nav>
     </div>
   );
 }

@@ -1,129 +1,159 @@
 "use client";
-import React from "react";
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from 'next/navigation';
-import Image from "next/image";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { gsap } from "gsap";
+import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Menu from "../Menu";
 import MalaksLogo from "./MalaksLogo";
+import { isAppReady, onAppReady } from "@/lib/appReady";
 
 gsap.registerPlugin(ScrollTrigger);
-function Frame() {
-  console.log(MalaksLogo); // should be a function, NOT an object
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [menuText, setMenuText] = useState('Menu');
-  const logoRef = useRef(null);
-  const pathname = usePathname();
 
+const LOGO_RATIO = 44.85 / 22.27; // viewBox width / height
+
+// Where the logo lives: big in the middle of the screen, or small in the corner.
+function logoMetrics() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const small = vw < 640;
+  const base = small ? 110 : 150;
+  const offset = small ? 20 : 30;
+  const big = Math.min(760, vw * 0.8);
+  return {
+    corner: { x: 0, y: 0, width: base },
+    center: {
+      x: (vw - big) / 2 - offset,
+      y: (vh - big / LOGO_RATIO) / 2 - offset,
+      width: big,
+    },
+  };
+}
+
+const corner = "fixed w-12 h-12 sm:w-20 sm:h-20 border-white pointer-events-none";
+
+function Frame() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const logoRef = useRef(null);
+  const tweenRef = useRef(null);
+  const firstRun = useRef(true);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
-    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    gsap.killTweensOf(logoRef.current);
-    gsap.set(logoRef.current, { clearProps: 'all' });
+    const el = logoRef.current;
+    const wasFirst = firstRun.current;
+    firstRun.current = false;
 
-    const logo = logoRef.current;
-
-    if (pathname === '/') {
-     
-
-
-    gsap.to(logo, {
-      scrollTrigger: {
-        trigger: document.body,
-        start: "-112px top", // Start at top of page
-        end: "+=1000", // Animate over 1000px of scrolling
-        scrub: 0.5, // Smoothly tie animation to scroll progress
-        // markers: process.env.NODE_ENV === "development", // Debugging markers
-      },
-      top: "30px",
-      left: "30px",
-      translateX: '50%',
-      translateY: '50%',
-      scale: 1,
-      ease: "power2.inOut",
-    });
-  }else {
-    gsap.to(logo, {
-      top: "30px",
-      left: "30px",
-      translateX: '0%',
-      translateY: '0%',
-
-
-    });
-    
+    // Convert the server-rendered "centred" CSS into equivalent GSAP values
+    // in the same frame, so nothing visibly jumps.
+    if (el.dataset.centered === "true") {
+      el.removeAttribute("data-centered");
+      gsap.set(el, logoMetrics().center);
     }
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-  
-    return () => {
-      document.body.style.overflow = '';
+
+    tweenRef.current?.scrollTrigger?.kill();
+    tweenRef.current?.kill();
+    tweenRef.current = null;
+
+    const attachScroll = () => {
+      // Home: scrolling shrinks the logo from the centre into the corner.
+      tweenRef.current = gsap.fromTo(
+        el,
+        { x: () => logoMetrics().center.x, y: () => logoMetrics().center.y, width: () => logoMetrics().center.width },
+        {
+          x: 0,
+          y: 0,
+          width: () => logoMetrics().corner.width,
+          ease: "power1.inOut",
+          immediateRender: false,
+          scrollTrigger: {
+            start: 0,
+            end: () => window.innerHeight * 0.8,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
     };
-  }, [pathname, isMenuOpen]);
-  const showMenu = () => {
-    setIsMenuOpen((prev) => !prev); // toggle
-    isMenuOpen? setMenuText('Menu') : setMenuText('Close')
-    console.log('toggled')
 
-    return !isMenuOpen;             // return the new value (immediately, if needed)
-  };
-  const handleLogoClick = () => {
-    if (process.env.NODE_ENV === 'development') {
-      console.log('Logo clicked, navigating to /');
+    let cleanup = () => {};
+    if (isHome) {
+      if (wasFirst) {
+        gsap.set(el, logoMetrics().center);
+        attachScroll();
+        ScrollTrigger.refresh();
+      } else {
+        gsap.to(el, {
+          ...logoMetrics().center,
+          duration: 0.9,
+          ease: "expo.inOut",
+          onComplete: attachScroll,
+        });
+      }
+    } else {
+      const toCorner = () =>
+        gsap.to(el, { ...logoMetrics().corner, duration: wasFirst ? 1.1 : 0.7, ease: "expo.inOut" });
+      if (wasFirst && !isAppReady()) {
+        gsap.set(el, logoMetrics().center);
+        cleanup = onAppReady(toCorner);
+      } else {
+        toCorner();
+      }
+      const onResize = () => gsap.set(el, logoMetrics().corner);
+      window.addEventListener("resize", onResize);
+      const prev = cleanup;
+      cleanup = () => {
+        prev();
+        window.removeEventListener("resize", onResize);
+      };
     }
-    router.push('/');
-  };
-  
+    return cleanup;
+  }, [isHome]);
+
+  // Close the menu whenever the route changes.
+  useEffect(() => setIsMenuOpen(false), [pathname]);
+
   return (
     <>
-     
-        <Menu className={ ` ${isMenuOpen? 'opacity-100 pointer-events-auto ' : 'opacity-0 pointer-events-none '}`} setIsMenuOpen={setIsMenuOpen} isMenuOpen={isMenuOpen}/>
+      <Menu isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
-        <div className={`topRight  fixed z-7 top-[20px] right-[20px]  border-r-3 border-white border-t-3 w-20 h-20 flex justify-center items-center transition-all duration-300 ease-in-out ${isMenuOpen? 'bg-white text-black': ''}`}>
-        {" "}
-        <span className={` p-5 py-7 cursor-pointer select-none hover:underline `} onClick={showMenu}>{menuText}</span>
-      </div>
-    <div className="all fixed z-6 ">
+      <button
+        type="button"
+        onClick={() => setIsMenuOpen((o) => !o)}
+        aria-expanded={isMenuOpen}
+        aria-controls="site-menu"
+        className={`fixed z-8 top-3 right-3 sm:top-5 sm:right-5 w-16 h-12 sm:w-20 sm:h-20 border-r-3 border-t-3 border-white flex items-center justify-center text-sm sm:text-base cursor-pointer transition-colors duration-300 ${
+          isMenuOpen ? "bg-white text-black" : "hover:bg-white/10"
+        }`}
+      >
+        {isMenuOpen ? "Close" : "Menu"}
+      </button>
 
-        <div
-          ref={logoRef}
-          className={`image  as fixed   ${
-            pathname === '/'
-              ? 'top-1/2  left-1/2 -translate-x-1/2 -translate-y-1/2 scale-500 '
-              : 'top-[30px] left-[30px] '
-          }`}
-        >
-
-                <div className="w-[150px] h-auto"><MalaksLogo/></div>
-
+      <div className="fixed z-6 inset-0 pointer-events-none">
+        <div ref={logoRef} className="site-logo" data-centered="true">
+          <MalaksLogo />
         </div>
 
+        <Link
+          href="/"
+          aria-label="Malak Photography, home"
+          className="fixed top-3 left-3 sm:top-5 sm:left-5 w-32 h-16 sm:w-44 sm:h-20 pointer-events-auto"
+        />
 
-        <div className="topLeft text-white  fixed top-[20px] left-[20px]  border-l-3 border-white border-t-3 w-20 h-20"></div>
-      <Link href="/" className=" fixed w-42 h-20  top-[20px] left-[20px] "></Link>
-      {/* <nav className="fixed  top-5 w-full flex items-center justify-center gap-2">
-        <a href="">[Home</a>
-        <a href="">Portfolio</a>
-        <a href="">About</a>
-        <a href="">Contact]</a>
-      </nav> */}
-      
-      <div className="BottomRight text-white fixed bottom-[20px] right-[20px]  border-r-3 border-white border-b-3 w-20 h-20"></div>
-      <div className="Bottomleft flex justify-center items-center text-white mix-blend-difference fixed bottom-[20px] left-[20px]  border-l-3 border-white border-b-3 pl-3 w-20 h-20">
-        <span className="">Based in Germany</span>
+        <div className={`${corner} top-3 left-3 sm:top-5 sm:left-5 border-l-3 border-t-3`} />
+        <div className={`${corner} bottom-3 right-3 sm:bottom-5 sm:right-5 border-r-3 border-b-3`} />
+        <div
+          className={`${corner} bottom-3 left-3 sm:bottom-5 sm:left-5 border-l-3 border-b-3 flex items-center pl-2 sm:pl-3 text-[10px] sm:text-xs leading-tight mix-blend-difference`}
+        >
+          Based in Germany
+        </div>
+        <div className="hidden sm:flex fixed bottom-4 inset-x-0 justify-center text-sm mix-blend-difference">
+          <span>
+            <span className="font-black">Photo</span>graphy
+          </span>
+        </div>
       </div>
-      <div className="bottomCenter fixed  bottom-3 w-full flex items-center justify-center">
-        <span>
-          <span className=" font-black">Photo</span>graphy
-        </span>
-      </div>
-    </div>
-    
     </>
   );
 }

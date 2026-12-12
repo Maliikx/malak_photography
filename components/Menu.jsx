@@ -1,137 +1,94 @@
-import React from "react";
+"use client";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { SplitText } from "gsap/all";
+import { usePathname } from "next/navigation";
 import BookingButton from "./BookingButton";
+import { CONTACT } from "@/app/data/contact";
 
-//TODO
-// make the menu close when navigating
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/about", label: "About" },
+];
 
-gsap.registerPlugin(SplitText);
-
-const Menu = ({setIsMenuOpen, isMenuOpen, className = '' }) => {
-  
-  const homeRef = useRef(null);
-  const portfolioRef = useRef(null);
-  const aboutRef = useRef(null);
-  const contactRef = useRef(null);
-  const menuRef = useRef(null);
-
+const Menu = ({ isMenuOpen, setIsMenuOpen }) => {
+  const pathname = usePathname();
+  const firstLinkRef = useRef(null);
 
   useEffect(() => {
-    const menu = menuRef.current;
+    if (!isMenuOpen) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    const onKey = (e) => e.key === "Escape" && setIsMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    firstLinkRef.current?.focus({ preventScroll: true });
+    return () => {
+      html.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isMenuOpen, setIsMenuOpen]);
 
-    // Split the text into characters
-    const homeSplit = new SplitText(homeRef.current, { type: "chars",});
-    const portfolioSplit = new SplitText(portfolioRef.current, { type: "chars",});
-    const aboutSplit = new SplitText(aboutRef.current, { type: "chars" });
-    const contactSplit = new SplitText(contactRef.current, { type: "chars" });
-    if (isMenuOpen) {
-      gsap.to(menu, {
-        backdropFilter: "blur(24px)",
-        webkitBackdropFilter: "blur(24px)",
-        backgroundColor: 'rgba(0, 0, 0, 0.25)', // For browser compatibility
-        duration: 0.2,
-        ease: "power2.in",
-      });
-    } else {
-      gsap.to(menu, {
-        backdropFilter: "blur(0px)",
-        webkitBackdropFilter: "blur(0px)",
-        duration: 0.2,
-        ease: "power2.out",
-      });
-    }
-
-    if (
-      (isMenuOpen && homeRef.current ) ||  portfolioRef.current ||
-      aboutRef.current ||
-      contactRef.current
-    ) {
-      gsap.from(homeSplit.chars, {
-        opacity: 0,
-        y: -20,
-        stagger: 0.05,
-        duration: 0.2,
-        delay: 0.6,
-        ease: "power2.out",
-      });
-      gsap.from(portfolioSplit.chars, {
-        opacity: 0,
-        y: -20,
-        stagger: 0.05,
-        duration: 0.2,
-        delay: 0.6,
-        ease: "power2.out",
-      });
-      gsap.from(aboutSplit.chars, {
-        opacity: 0,
-        y: -20,
-        stagger: 0.05,
-        duration: 0.2,
-        delay: 0.6,
-        ease: "power2.out",
-      });
-
-      gsap.from(contactSplit.chars, {
-        opacity: 0,
-        y: -20,
-        stagger: 0.05,
-        duration: 0.2,
-        delay: 0.6,
-        ease: "power2.out",
-      });
-      return () => {
-        portfolioSplit.revert();
-        aboutSplit.revert();
-        contactSplit.revert();
-      };
-    }
-  }, [isMenuOpen]);
-  // if (!isMenuOpen) return null;
-//TODO: make the page transition
-  const handleLinkClick = () => {
-    // setTimeout(() => {
-      setIsMenuOpen(false);
-    // }, 800); // delay in ms before closing
-  };
-  
+  // Each line slides up from behind a mask, staggered.
+  const line = (i) => ({
+    className: `block transition-transform duration-700 ease-out-expo ${
+      isMenuOpen ? "translate-y-0" : "translate-y-[110%]"
+    }`,
+    style: { transitionDelay: isMenuOpen ? `${120 + i * 70}ms` : "0ms" },
+  });
 
   return (
     <div
-      ref={menuRef}
-      className={`fixed z-7  top-0 p-5 pt-35   w-screen h-screen  backdrop-blur-0 transition-all duration-400 ease-in-out ${className} `}
+      id="site-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
+      inert={!isMenuOpen}
+      className={`fixed inset-0 z-7 bg-black/70 backdrop-blur-2xl transition-opacity duration-500 ${
+        isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
     >
-      <nav className="uppercase flex flex-col text-white/75   justify-between h-full text-5xl">
-        <div className="flex flex-col   items-end">
-        <Link
-          onClick={handleLinkClick}
-        ref={homeRef} href="/" className="hover:text-white w-fit ">
-            Home
-          </Link>
-          <Link
-            onClick={handleLinkClick}
+      <nav className="page h-full flex flex-col justify-between pb-16 sm:pb-24 lg:pb-16">
+        <ul className="flex flex-col items-end uppercase text-5xl sm:text-7xl lg:text-8xl leading-[1.05]">
+          {links.map(({ href, label }, i) => {
+            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            return (
+              <li key={href} className="overflow-hidden">
+                <Link
+                  ref={i === 0 ? firstLinkRef : undefined}
+                  href={href}
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`group flex items-baseline gap-3 ${active ? "text-white" : "text-white/55 hover:text-white"} transition-colors`}
+                >
+                  <span {...line(i)}>
+                    <span className="text-xs sm:text-sm align-top mr-2 text-white/40 tabular-nums">
+                      0{i + 1}
+                    </span>
+                    {label}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
-          ref={portfolioRef} href="/portfolio" className="hover:text-white w-fit ">
-            Portfolio
-          </Link>
-          <Link 
-            onClick={handleLinkClick}
-          ref={aboutRef} href="/about" className="hover:text-white w-fit ">
-            About
-          </Link>
-        </div>
-        <div className="w-full flex flex-col items-start  text-9xl ">
-          <BookingButton ref={contactRef} hoverStyle="self-start hover:text-white  cursor-pointer" className="self-start hover:text-white  cursor-pointer">
-            Book now
-          </BookingButton>
-
-          <div className="flex flex-row text-xl gap-6 justify-end">
-            <h2>Instagram</h2>
-            <h2>Email</h2>
-            <h2>Phone number</h2>
+        <div className="flex flex-col gap-6">
+          <div className="overflow-hidden">
+            <span {...line(links.length)}>
+              <BookingButton
+                className="uppercase text-5xl sm:text-7xl lg:text-9xl text-accent"
+                hoverStyle="text-white"
+              >
+                Book now
+              </BookingButton>
+            </span>
           </div>
+          <ul className="flex flex-col sm:flex-row gap-2 sm:gap-8 text-white/70 text-sm sm:text-base">
+            <li><a className="hover:text-white underline-offset-4 hover:underline" href={CONTACT.instagramUrl} target="_blank" rel="noreferrer">Instagram</a></li>
+            <li><a className="hover:text-white underline-offset-4 hover:underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><a className="hover:text-white underline-offset-4 hover:underline" href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></li>
+          </ul>
         </div>
       </nav>
     </div>

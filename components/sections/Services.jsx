@@ -1,257 +1,79 @@
-"use client";
-import React, { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { photos as p, SIZES } from "@/app/data/photos";
+import Reveal from "../Reveal";
+
+const SERVICES = [
+  {
+    title: "Events",
+    href: "/portfolio",
+    text: "Birthdays, engagements, launches and get-togethers. Candid coverage of the atmosphere, the details and the people.",
+    images: [p.opt4, p.opt2, p.opt1],
+  },
+  {
+    title: "Weddings",
+    href: "/portfolio?category=weddings",
+    text: "From getting ready to the last dance. Natural storytelling of your day, with time set aside for relaxed couple portraits.",
+    images: [p.wed6, p.wed1, p.wed3],
+  },
+  {
+    title: "Portraits",
+    href: "/portfolio?category=portraits",
+    text: "Individual, couple, family and fashion portraits, on location around Germany or wherever feels like you.",
+    images: [p.opt3, p.fashion, p.portraits],
+  },
+];
+
+// Back / middle / front print positions; the back two fan out on hover or focus.
+const LAYERS = [
+  "z-0 rotate-[-4deg] group-hover:-translate-x-[38%] group-hover:rotate-[-10deg] group-focus-visible:-translate-x-[38%] group-focus-visible:rotate-[-10deg]",
+  "z-0 rotate-[5deg] group-hover:translate-x-[38%] group-hover:rotate-[10deg] group-focus-visible:translate-x-[38%] group-focus-visible:rotate-[10deg]",
+  "z-10 rotate-[-1deg] group-hover:-translate-y-3 group-focus-visible:-translate-y-3",
+];
 
 export default function Services() {
-  const router = useRouter();
-  const ref = useRef(null);
-  const animation_left1 = useRef(null);
-  const animation_left2 = useRef(null);
-  const animation_center1 = useRef(null);
-  const animation_center2 = useRef(null);
-  const animation_right1 = useRef(null);
-  const animation_right2 = useRef(null);
-  const fadeAnim1 = useRef(null);
-  const fadeAnim2 = useRef(null);
-  const fadeAnim3 = useRef(null);
-  // const [visible1, setVisible1] = useState(false)
-
-  useGSAP(() => {
-    animation_left1.current = gsap.to(".move-left-1", {
-      x: "150%",
-      zIndex: 4,
-      paused: true,
-      reversed: true,
-      ease: "Cubic.easeInOut",
-    });
-    animation_left2.current = gsap.to(".move-left-2", {
-      x: "300%",
-      zIndex: 4,
-      paused: true,
-      reversed: true,
-      ease: "Cubic.easeInOut",
-    });
-
-    animation_center1.current = gsap.to(".move1", {
-      x: "-150%",
-      zIndex: 4,
-      paused: true,
-      reversed: true,
-      ease: "Cubic.easeOut",
-    });
-    animation_center2.current = gsap.to(".move2", {
-      x: "150%",
-      zIndex: 4,
-      paused: true,
-      reversed: true,
-      ease: "Cubic.easeOut",
-    });
-
-    animation_right1.current = gsap.to(".move-right-1", {
-      x: "-150%",
-      zIndex: 4,
-      paused: true,
-      reversed: true,
-      ease: "Cubic.easeInOut",
-    });
-    animation_right2.current = gsap.to(".move-right-2", {
-      x: "-300%",
-      zIndex: 4,
-      paused: true,
-      reversed: true,
-      ease: "Cubic.easeInOut",
-    });
-
-    fadeAnim1.current = gsap.to(".info-box1", {
-      opacity: 1,
-      duration: 0.5,
-      paused: true,
-      reversed: true,
-    });
-
-    fadeAnim2.current = gsap.to(".info-box2", {
-      opacity: 1,
-      duration: 0.5,
-      paused: true,
-      reversed: true,
-    });
-    fadeAnim3.current = gsap.to(".info-box3", {
-      opacity: 1,
-      duration: 0.5,
-      paused: true,
-      reversed: true,
-    });
-  });
-
-  const handleHover = () => {
-    const anim_center1 = animation_center1.current;
-    if (!anim_center1) return;
-    if (anim_center1.reversed()) {
-      anim_center1.play();
-    } else {
-      anim_center1.reverse();
-    }
-    const anim_center2 = animation_center2.current;
-    if (!anim_center2) return;
-    anim_center2.reversed() ? anim_center2.play() : anim_center2.reverse();
-    fadeAnim2.current?.reversed()
-      ? fadeAnim2.current.play()
-      : fadeAnim2.current.reverse();
-  };
-
-  const handleHover_right = () => {
-    const anim_right1 = animation_right1.current;
-    if (!anim_right1) return;
-    if (anim_right1.reversed()) {
-      anim_right1.play();
-    } else {
-      anim_right1.reverse();
-    }
-    const anim_right2 = animation_right2.current;
-    if (!anim_right2) return;
-    anim_right2.reversed() ? anim_right2.play() : anim_right2.reverse();
-    fadeAnim3.current?.reversed()
-      ? fadeAnim3.current.play()
-      : fadeAnim3.current.reverse();
-  };
-
-  const handleHover_left = () => {
-    const anim_left1 = animation_left1.current;
-    if (!anim_left1) return;
-    if (anim_left1.reversed()) {
-      anim_left1.play();
-    } else {
-      anim_left1.reverse();
-    }
-    const anim_left2 = animation_left2.current;
-    if (!anim_left2) return;
-    anim_left2.reversed() ? anim_left2.play() : anim_left2.reverse();
-    fadeAnim1.current?.reversed()
-      ? fadeAnim1.current.play()
-      : fadeAnim1.current.reverse();
-  };
-  const sections = [
-    {
-      key: "left",
-      onHover: handleHover_left,
-      className: "move-left",
-      images: [
-        { src: "/imgs/opt4.jpeg", className: "border-5 rotate-5 absolute w-[350px] h-[525]" },
-        {
-          src: "/imgs/opt2.jpeg",
-          className: "move-left-1 border-white border-5 rotate-3 absolute w-[350px] h-[525]",
-        },
-        {
-          src: "/imgs/opt1.jpeg",
-          className: "move-left-2 border-white border-5 rotate-[-1deg] w-[350px] h-[525]",
-        },
-      ],
-    },
-    {
-      key: "center",
-      onHover: handleHover,
-      className: "move-center",
-      images: [
-        {
-          src: "/imgs/wed6.jpeg",
-          className: "move1 border-white border-5 rotate-5 absolute w-[350px] h-[525]",
-        },
-        { src: "/imgs/wed3.jpeg", className: "border-white border-5 rotate-3 w-[350px] h-[525]" },
-        {
-          src: "/imgs/wed1.jpeg",
-          className: "move2 border-white border-5 rotate-[-1deg] absolute w-[350px] h-[525]",
-        },
-      ],
-    },
-    {
-      key: "right",
-      onHover: handleHover_right,
-      className: "move-right",
-      images: [
-        {
-          src: "/imgs/opt3.jpeg",
-          className: "border-white border-5 rotate-5 absolute w-[350px] h-[525]",
-        },
-        {
-          src: "/imgs/portraits.jpeg",
-          className: "move-right-1 border-white border-5 rotate-3 w-[350px] h-[525]",
-        },
-        {
-          src: "/imgs/fashion.jpeg",
-          className:
-            "move-right-2 border-white border-5 rotate-[-1deg] absolute w-[350px] h-[525]",
-        },
-      ],
-    },
-  ];
-  const handleClick = () => {
-    router.push("/portfolio2");
-  };
-//TODO: fix post animation alignment
   return (
-    <div className="  flex flex-col gap-10 justify-center items-center">
-      <h1 className="text-3xl">SERVICES</h1>
-      <div className="flex  gap-20">
-        <div className=" flex flex-col gap-3  justify-center items-center">
-          <div className="flex flex-row gap-42 justify-center w-full ">
-            {sections.map(({ key, onHover, images }) => (
-              <Link key={key}  href='/portfolio' >
-                <div  className="flex flex-row justify-center">
-                  <div
-                    onMouseEnter={onHover}
-                    onMouseLeave={onHover}
-                    className="absolute z-5  w-[350px] h-[525]"
-                  ></div>
-                  {images.map(({ src, className }, index) => (
-                    <div key={index} className={className}>
-                      <Image
-                        src={src}
-                        alt=""
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className=" flex flex-row justify-between items-center select-none ">
-            <div className="flex flex-col  gap-5 w-1/4">
-              <h1 className=" text-2xl">EVENTS</h1>
-              <span className="info-box1 opacity-0">
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
-                ut molestie lacus. Etiam et pulvinar mauris. Morbi cursus
-                commodo magna congue condimentum. Vestibulum vitae placerat
-                nisl, vitae aliquet lacus."
-              </span>
-            </div>
-            <div className="flex flex-col  gap-5 w-1/4">
-              <h1 className=" text-2xl">WEDDINGS</h1>
-              <span className="info-box2 opacity-0">
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
-                ut molestie lacus. Etiam et pulvinar mauris. Morbi cursus
-                commodo magna congue condimentum. Vestibulum vitae placerat
-                nisl, vitae aliquet lacus."
-              </span>
-            </div>
-            <div className="flex flex-col  gap-5 w-1/4">
-              <h1 className=" text-2xl">PORTRAITS</h1>
-              <span className="info-box3 opacity-0">
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
-                ut molestie lacus. Etiam et pulvinar mauris. Morbi cursus
-                commodo magna congue condimentum. Vestibulum vitae placerat
-                nisl, vitae aliquet lacus."
-              </span>
-            </div>
-          </div>
+    <section className="page !pt-32 pb-10">
+      <div className="flex items-end justify-between gap-6 mb-16 lg:mb-24">
+        <div className="flex flex-col gap-4">
+          <Reveal as="span" className="eyebrow">(02) — Services</Reveal>
+          <Reveal as="h2" className="text-4xl sm:text-5xl xl:text-6xl font-light">What I photograph</Reveal>
         </div>
+        <Link href="/portfolio" className="hidden sm:block text-sm uppercase tracking-wider text-white/70 hover:text-white">
+          Full portfolio →
+        </Link>
       </div>
-    </div>
+
+      <div className="grid gap-20 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+        {SERVICES.map((s, i) => (
+          <Reveal key={s.title} delay={i * 120}>
+            <Link href={s.href} className="group flex flex-col items-center gap-10 outline-none">
+              <div className="relative w-[62%] aspect-[2/3]">
+                {s.images.map((img, j) => (
+                  <div
+                    key={j}
+                    className={`absolute inset-0 border-[5px] border-white bg-white shadow-2xl transition-transform duration-700 ease-out-expo ${LAYERS[j]}`}
+                  >
+                    <div className="relative h-full w-full overflow-hidden">
+                      <Image src={img.src} alt={j === 2 ? img.alt : ""} fill sizes={SIZES.card} placeholder="blur" className="object-cover" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="w-full flex flex-col gap-3 border-t border-white/20 pt-5">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="text-2xl uppercase tracking-wide">{s.title}</h3>
+                  <span className="text-sm text-white/50 tabular-nums">0{i + 1}</span>
+                </div>
+                <p className="text-white/65 leading-relaxed">{s.text}</p>
+                <span className="text-sm uppercase tracking-wider text-accent">
+                  Explore <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+        ))}
+      </div>
+    </section>
   );
 }

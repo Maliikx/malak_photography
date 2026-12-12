@@ -1,43 +1,32 @@
-'use client'
+"use client";
+import { useEffect } from "react";
 import { getCalApi } from "@calcom/embed-react";
-import React, { useEffect } from "react";
 import FlipBtn from "./FlipBtn";
+import { CONTACT } from "@/app/data/contact";
 
-const BookingButton = ({children, ref, className='', hoverStyle=''}) => {
+let calConfigured = false;
+
+// Opens the Cal.com booking pop-up. Several of these live on one page,
+// so the Cal UI is configured only once.
+const BookingButton = ({ children, className = "", hoverStyle = "" }) => {
   useEffect(() => {
-    (async function () {
-      const cal = await getCalApi();
+    if (calConfigured) return;
+    calConfigured = true;
+    getCalApi().then((cal) =>
       cal("ui", {
         theme: "dark",
         cssVarsPerTheme: {
-          light: {
-            "cal-brand": "#0000ff",
-            "cal-text": "#6F61ff",
-            "cal-text-emphasis": "#4D40ff",
-           
-            "cal-border-booker-width": "3px",
-            // More CSS variables are defined here
-            // https://github.com/calcom/cal.com/blob/main/packages/config/tailwind-preset.js
-          },
-          dark: {
-            "cal-brand": "#FFB900",
-
-
-           
-            "cal-border-booker-width": "3px",
-            // Set the similar variables as in light theme but for dark mode.
-          },
+          dark: { "cal-brand": "#FFB900", "cal-border-booker-width": "3px" },
         },
-      });
-    })();
+      })
+    );
   }, []);
-  return(
-    <FlipBtn ref={ref} dataCal="malak-photography/photo-session" hoverStyle={hoverStyle} className={` ${className}`}>
 
+  return (
+    <FlipBtn dataCal={CONTACT.calLink} className={className} hoverStyle={hoverStyle}>
       {children}
-
     </FlipBtn>
-  )
+  );
+};
 
-}
-  export default BookingButton;
+export default BookingButton;

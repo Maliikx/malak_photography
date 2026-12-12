@@ -1,39 +1,41 @@
-
-import Link from "next/link";
 import BookingButton from "../BookingButton";
 import AnimatedLine from "../AnimatedLine";
+import { CONTACT } from "@/app/data/contact";
 
-const Footer = () => {
+// Revealed from underneath the page (main scrolls away over it).
+const Footer = () => (
+  <footer className="sticky bottom-0 min-h-[80svh] bg-accent text-black flex flex-col items-center justify-center gap-10 sm:gap-12 px-5 sm:px-10 lg:px-28 pt-24 pb-20 sm:pb-24">
+    <h2 className="text-center uppercase leading-[0.95] text-[clamp(2.4rem,8.5vw,9rem)] select-none">
+      Your local photographer is <span className="font-bold">one click away!</span>
+    </h2>
 
-  
-  return (
-    <footer className="h-[80vh] p-10 bg-primary bg-amber-400  sticky bottom-0  flex flex-col gap-10 items-center justify-start  text-black">
-      
-        <h1 className="w-[90%] text-center  text-2xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl select-none">
-          YOUR LOCAL PHOTOGRAPHER IS <span className=" font-bold">ONE CLICK AWAY!</span>
-        </h1>
-        <BookingButton
-      hoverStyle='font-bold text-black  uppercase px-10 py-5  bg-white  rounded-2xl text-4xl'
-      className=" font-bold text-white  uppercase px-10 py-5 border-white bg-black  rounded-2xl text-4xl">
-       click!
-      </BookingButton>
-      <AnimatedLine/>
+    <BookingButton
+      className="bg-black text-white uppercase font-bold text-2xl sm:text-4xl px-10 py-5 rounded-2xl"
+      hoverStyle="bg-white text-black rounded-2xl"
+    >
+      Book now
+    </BookingButton>
 
-        <ul className="flex  flex-row text-lg w-full  justify-between">
-          <li className="w-[25rem]  flex justify-start">
-            <span className="font-bold">Instagram:</span> @malak.omar97
-            </li>
-          <li className="w-[25rem]  flex justify-center"><span className="font-bold">Phone:</span> +49 172 7188254</li>
-          <li className="w-[25rem]  flex justify-end"><span className="font-bold">Email:</span> Malak_photography@outlook.com</li>
-        </ul>
-        
+    <AnimatedLine />
 
-     
-      {/* <button data-cal-link="malak-photography/photo-session" className="cursor-pointer text- px-10 py-5 border-black border-2 rounded-md text-4xl">
-        Click
-      </button> */}
-    </footer>
-  );
-};
+    <ul className="w-full grid gap-3 text-base sm:text-lg lg:grid-cols-3">
+      <li className="lg:text-left">
+        <span className="font-bold">Instagram </span>
+        <a className="underline-offset-4 hover:underline" href={CONTACT.instagramUrl} target="_blank" rel="noreferrer">
+          {CONTACT.instagram}
+        </a>
+      </li>
+      <li className="lg:text-center">
+        <span className="font-bold">Phone </span>
+        <a className="underline-offset-4 hover:underline" href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
+      </li>
+      <li className="lg:text-right break-words">
+        <span className="font-bold">Email </span>
+        <a className="underline-offset-4 hover:underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      </li>
+    </ul>
+    <p className="text-xs opacity-60">© {new Date().getFullYear()} Malak Photography</p>
+  </footer>
+);
 
 export default Footer;
