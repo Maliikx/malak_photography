@@ -122,10 +122,10 @@ export default function Preloader() {
     };
 
     const loop = (now) => {
-      const elapsed = now - start;
+      const elapsed = Math.max(0, now - start);
       // Real progress, but never faster than the minimum intro time.
       const target = Math.min(done / total, elapsed / minMs) * 100;
-      shown += (target - shown) * 0.14;
+      shown = Math.max(0, shown + (target - shown) * 0.14);
       if (target - shown < 0.5) shown = target;
       countRef.current.textContent = String(Math.floor(shown)).padStart(3, "0");
       barRef.current.style.transform = `scaleX(${shown / 100})`;

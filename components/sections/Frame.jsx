@@ -3,16 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Menu from "../Menu";
 import MalaksLogo from "./MalaksLogo";
 import { isAppReady, onAppReady } from "@/lib/appReady";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const LOGO_RATIO = 44.85 / 22.27; // viewBox width / height
 
-// Where the logo lives: big in the middle of the screen, or small in the corner.
+// Where the logo lives: big in the middle of the screen (intro), or small in the corner.
 function logoMetrics() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
@@ -35,81 +32,35 @@ const corner = "fixed w-12 h-12 sm:w-20 sm:h-20 border-white pointer-events-none
 function Frame() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const logoRef = useRef(null);
-  const tweenRef = useRef(null);
-  const firstRun = useRef(true);
   const pathname = usePathname();
-  const isHome = pathname === "/";
 
+  // The signature starts big in the centre (it is the loading screen's logo),
+  // then flies into the corner the moment loading finishes, on every page.
   useEffect(() => {
     const el = logoRef.current;
-    const wasFirst = firstRun.current;
-    firstRun.current = false;
+    const intro = !isAppReady() && el.dataset.centered === "true" &&
+      !document.documentElement.classList.contains("intro-seen");
 
-    // Convert the server-rendered "centred" CSS into equivalent GSAP values
-    // in the same frame, so nothing visibly jumps.
-    if (el.dataset.centered === "true") {
-      el.removeAttribute("data-centered");
+    // Swap the server-rendered centred CSS for equivalent GSAP values.
+    el.removeAttribute("data-centered");
+    const toCorner = () =>
+      gsap.to(el, { ...logoMetrics().corner, duration: 1.1, ease: "expo.inOut" });
+
+    let off = () => {};
+    if (intro) {
       gsap.set(el, logoMetrics().center);
-    }
-
-    tweenRef.current?.scrollTrigger?.kill();
-    tweenRef.current?.kill();
-    tweenRef.current = null;
-
-    const attachScroll = () => {
-      // Home: scrolling shrinks the logo from the centre into the corner.
-      tweenRef.current = gsap.fromTo(
-        el,
-        { x: () => logoMetrics().center.x, y: () => logoMetrics().center.y, width: () => logoMetrics().center.width },
-        {
-          x: 0,
-          y: 0,
-          width: () => logoMetrics().corner.width,
-          ease: "power1.inOut",
-          immediateRender: false,
-          scrollTrigger: {
-            start: 0,
-            end: () => window.innerHeight * 0.8,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    };
-
-    let cleanup = () => {};
-    if (isHome) {
-      if (wasFirst) {
-        gsap.set(el, logoMetrics().center);
-        attachScroll();
-        ScrollTrigger.refresh();
-      } else {
-        gsap.to(el, {
-          ...logoMetrics().center,
-          duration: 0.9,
-          ease: "expo.inOut",
-          onComplete: attachScroll,
-        });
-      }
+      off = onAppReady(toCorner);
     } else {
-      const toCorner = () =>
-        gsap.to(el, { ...logoMetrics().corner, duration: wasFirst ? 1.1 : 0.7, ease: "expo.inOut" });
-      if (wasFirst && !isAppReady()) {
-        gsap.set(el, logoMetrics().center);
-        cleanup = onAppReady(toCorner);
-      } else {
-        toCorner();
-      }
-      const onResize = () => gsap.set(el, logoMetrics().corner);
-      window.addEventListener("resize", onResize);
-      const prev = cleanup;
-      cleanup = () => {
-        prev();
-        window.removeEventListener("resize", onResize);
-      };
+      gsap.set(el, logoMetrics().corner);
     }
-    return cleanup;
-  }, [isHome]);
+
+    const onResize = () => isAppReady() && gsap.set(el, logoMetrics().corner);
+    window.addEventListener("resize", onResize);
+    return () => {
+      off();
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   // Close the menu whenever the route changes.
   useEffect(() => setIsMenuOpen(false), [pathname]);

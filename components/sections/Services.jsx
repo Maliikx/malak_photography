@@ -36,7 +36,7 @@ export default function Services() {
     <section className="page !pt-32 pb-10">
       <div className="flex items-end justify-between gap-6 mb-16 lg:mb-24">
         <div className="flex flex-col gap-4">
-          <Reveal as="span" className="eyebrow">(02) — Services</Reveal>
+          <Reveal as="span" className="eyebrow">(01) — Services</Reveal>
           <Reveal as="h2" className="text-4xl sm:text-5xl xl:text-6xl font-light">What I photograph</Reveal>
         </div>
         <Link href="/portfolio" className="hidden sm:block text-sm uppercase tracking-wider text-white/70 hover:text-white">
