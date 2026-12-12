@@ -74,7 +74,7 @@ export default function AlbumStrip({ album }) {
           className="group/strip px-5 sm:px-10 lg:px-0 flex overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-5 sm:scroll-px-10 no-scrollbar"
         >
           <div
-            className="flex gap-3 sm:gap-4 lg:w-full lg:justify-between"
+            className={`flex gap-3 sm:gap-4 lg:w-full ${images.length >= 5 ? "lg:justify-between" : "lg:justify-start lg:gap-10"}`}
             style={nudge ? { animation: "strip-nudge 1.4s cubic-bezier(0.65,0,0.35,1) 0.3s both" } : undefined}
             onAnimationEnd={() => setNudge(false)}
           >

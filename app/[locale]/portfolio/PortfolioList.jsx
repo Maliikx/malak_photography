@@ -24,6 +24,7 @@ export default function PortfolioList() {
       <header className="flex flex-col gap-8 mb-16 lg:mb-24">
         <span className="eyebrow">{t("portfolio.eyebrow")}</span>
         <h1 className="text-5xl sm:text-7xl lg:text-8xl font-light leading-none">{t("portfolio.title")}</h1>
+        {categories.length > 2 && (
         <div role="group" aria-label={t("portfolio.filter")} className="flex flex-wrap gap-2">
           {categories.map((c) => (
             <button
@@ -41,6 +42,7 @@ export default function PortfolioList() {
             </button>
           ))}
         </div>
+        )}
       </header>
 
       {list.length === 0 && <p className="text-white/60">{t("portfolio.empty")}</p>}
@@ -57,7 +59,8 @@ export default function PortfolioList() {
                   <div>
                     <h2 className="text-2xl sm:text-4xl uppercase">{album.title}</h2>
                     <p className="text-xs uppercase tracking-[0.18em] text-white/55 mt-1">
-                      {label(album.category)} · {t("portfolio.photos", { count: album.images.length })}
+                      {album.category && `${label(album.category)} · `}
+                      {t("portfolio.photos", { count: album.images.length })}
                     </p>
                   </div>
                 </div>

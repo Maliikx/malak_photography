@@ -1,18 +1,17 @@
 {
   "meta": {
     "title": "Malak Photography – Hochzeits- & Porträtfotografin in Deutschland",
-    "description": "Malak Omar ist Fotografin in Deutschland und hält Hochzeiten, Porträts, Events und Mode in einem natürlichen, dokumentarischen Stil fest. Buchen Sie Ihr Shooting bequem online.",
+    "description": "Malak Omar ist Fotografin mit Sitz in Deutschland und fotografiert Hochzeiten, Porträts, Events und Mode – natürlich, ehrlich und ohne steife Posen. Buchen Sie Ihr Shooting ganz einfach online.",
     "ogLocale": "de_DE"
   },
   "common": {
     "skip": "Zum Inhalt springen",
     "bookSession": "Shooting buchen",
     "bookNow": "Jetzt buchen",
-    "seeWork": "Arbeiten ansehen",
-    "scrollToBook": "Weiter scrollen zum Buchen",
-    "basedIn": "Aus Deutschland",
-    "photography": "grafie",
-    "loading": "Erinnerungen laden",
+    "seeWork": "Portfolio ansehen",
+    "scrollToBook": "Weiter unten direkt buchen",
+    "basedIn": "Mit Sitz in Deutschland",
+    "loading": "Erinnerungen werden geladen …",
     "menu": "Menü",
     "close": "Schließen",
     "home": "Malak Photography, Startseite",
@@ -20,7 +19,7 @@
     "switchTo": "View in English"
   },
   "nav": {
-    "label": "Seitenmenü",
+    "label": "Menü",
     "home": "Start",
     "portfolio": "Portfolio",
     "about": "Über mich"
@@ -34,13 +33,13 @@
     "commercial": "Business"
   },
   "hero": {
-    "label": "Einleitung",
+    "label": "Startbereich",
     "eyebrow": "Fotografin — Deutschland",
     "line1": "Hochzeiten, Porträts",
-    "line2": "& die Momente",
+    "line2": "& die kleinen Momente",
     "line3": "dazwischen.",
     "mobile1": "Hochzeiten, Porträts &",
-    "mobile2": "die Momente dazwischen.",
+    "mobile2": "die kleinen Momente dazwischen.",
     "scroll": "Scrollen",
     "showPhoto": "Foto {n} anzeigen: {label}",
     "slides": {
@@ -55,38 +54,38 @@
     "eyebrow": "(01) — Leistungen",
     "title": "Was ich fotografiere",
     "full": "Zum Portfolio",
-    "explore": "Entdecken",
+    "explore": "Mehr ansehen",
     "events": {
       "title": "Events",
-      "text": "Geburtstage, Verlobungen, Firmenfeiern und besondere Anlässe. Unaufdringliche Begleitung, die Atmosphäre, Details und Menschen einfängt."
+      "text": "Ob Geburtstag, Verlobung, Firmenfeier oder einfach ein schönes Beisammensein: Ich fange die Stimmung, die Details und vor allem die Menschen ein – ganz unauffällig und natürlich."
     },
     "weddings": {
       "title": "Hochzeiten",
-      "text": "Vom Getting Ready bis zum letzten Tanz. Natürliches Storytelling Ihres Tages – mit Zeit für entspannte Paarporträts."
+      "text": "Vom Getting Ready bis zum letzten Tanz: Ich erzähle die Geschichte Ihres Tages in natürlichen Bildern. Und für entspannte Paarfotos nehmen wir uns ganz bewusst Zeit."
     },
     "portraits": {
       "title": "Porträts",
-      "text": "Einzel-, Paar-, Familien- und Fashion-Porträts – an schönen Orten in ganz Deutschland oder dort, wo Sie sich wohlfühlen."
+      "text": "Ob allein, als Paar, mit der Familie oder als Fashion-Shooting – an schönen Orten in ganz Deutschland oder genau dort, wo Sie sich wohlfühlen."
     }
   },
   "portfolio": {
     "metaTitle": "Portfolio",
-    "metaDescription": "Hochzeiten, Porträts, Mode und Business-Fotografie von Malak Photography.",
+    "metaDescription": "Hochzeiten, Porträts, Mode und Business-Fotografie – ausgewählte Arbeiten von Malak Photography.",
     "eyebrow": "(Portfolio)",
     "title": "Ausgewählte Arbeiten",
     "filter": "Nach Kategorie filtern",
     "photos": "{count} Fotos",
     "viewAlbum": "Album ansehen",
     "openAlbum": "Album {title} öffnen",
-    "swipe": "Wischen",
+    "swipe": "Zum Blättern wischen",
     "viewAll": "Alle ansehen",
     "empty": "In dieser Kategorie gibt es noch keine Alben."
   },
   "album": {
-    "metaDescription": "{title}: {category} von Malak Photography.",
+    "metaDescription": "{title} – {category} von Malak Photography.",
     "back": "Alle Arbeiten",
-    "previous": "Zurück",
-    "next": "Weiter",
+    "previous": "Vorheriges Album",
+    "next": "Nächstes Album",
     "more": "Weitere Alben",
     "open": "Foto {n} von {total} öffnen",
     "alt": "{title} – Foto {n}"
@@ -101,25 +100,25 @@
     "metaTitle": "Über mich",
     "metaDescription": "Lernen Sie Malak Omar kennen – Fotografin für Hochzeiten, Porträts und Events in Deutschland.",
     "eyebrow": "(Über mich)",
-    "p1": "Fotografin aus Deutschland mit einer Vorliebe für ehrliche, ungestellte Momente. Ich fotografiere Hochzeiten, Porträts, Events und Mode und suche dabei immer nach den stillen Sekunden dazwischen, die die eigentliche Geschichte erzählen.",
-    "p2": "Mein Ziel ist einfach: Sie entspannen sich, und ich kümmere mich um den Rest – damit sich die Bilder nach Ihnen anfühlen und nicht nach einem Fotoshooting.",
+    "p1": "Fotografin mit Sitz in Deutschland und einer Schwäche für ehrliche, ungestellte Momente. Ich fotografiere Hochzeiten, Porträts, Events und Mode – und achte dabei vor allem auf die leisen Augenblicke, die man leicht übersieht. Denn genau die erzählen die eigentliche Geschichte.",
+    "p2": "Mein Anspruch ist ganz einfach: Sie lehnen sich zurück, ich kümmere mich um den Rest. So entstehen Bilder, die nach Ihnen aussehen – und nicht nach einem gestellten Fotoshooting.",
     "how": "So läuft es ab",
     "steps": {
       "1": {
         "title": "Kontakt aufnehmen",
-        "text": "Buchen Sie online ein Gespräch oder ein Shooting oder schreiben Sie mir einfach eine Nachricht. Erzählen Sie mir, was Sie sich vorstellen."
+        "text": "Buchen Sie direkt online einen Termin oder schreiben Sie mir einfach eine Nachricht. Erzählen Sie mir, was Ihnen vorschwebt."
       },
       "2": {
         "title": "Gemeinsam planen",
-        "text": "Wir wählen Ort, Zeit und Licht und besprechen die Momente, die Ihnen wichtig sind."
+        "text": "Gemeinsam finden wir den passenden Ort und die schönste Tageszeit und sprechen darüber, was Ihnen besonders wichtig ist."
       },
       "3": {
         "title": "Das Shooting",
-        "text": "Entspannt und ohne Zeitdruck. Wenig Posing, viele echte Momente."
+        "text": "Entspannt und ganz ohne Zeitdruck – wenig Posen, dafür viele echte Momente."
       },
       "4": {
         "title": "Ihre Galerie",
-        "text": "Eine sorgfältig bearbeitete Online-Galerie, bereit zum Herunterladen, Drucken und Teilen."
+        "text": "Sie erhalten eine sorgfältig bearbeitete Online-Galerie – zum Herunterladen, Ausdrucken und Teilen."
       }
     }
   },
@@ -133,21 +132,21 @@
   },
   "notFound": {
     "title": "Nicht im Bild.",
-    "text": "Diese Seite gibt es nicht – das Portfolio aber schon."
+    "text": "Diese Seite gibt es leider nicht – das Portfolio aber schon."
   },
   "alt": {
-    "coupleBlueDress": "Paar beim Posieren, sie trägt ein langes blaues Kleid",
+    "coupleBlueDress": "Paar beim Fotoshooting, sie trägt ein langes blaues Kleid",
     "fashion": "Frau im camelfarbenen Mantel auf einem beleuchteten Weihnachtsmarkt",
     "opt1": "Kleiner Blumenstrauß auf einem Cafétisch",
     "opt2": "Orangefarbene Rosen in einer Glasvase am Fenster",
-    "opt3": "Paar in eine Decke gehüllt, in enger Umarmung",
-    "opt4": "Gläser hängen über einer festlichen Bar",
+    "opt3": "Paar eng umarmt, in eine Decke gehüllt",
+    "opt4": "Weingläser hängen über einer festlich geschmückten Bar",
     "port2": "Rothaarige Frau mit Schal blickt nach oben",
-    "portraits": "Junger Mann mit grüner Jacke und Cap in einer Stadtstraße",
-    "wed1": "Die Hände der Braut halten den Strauß hinter dem Rücken des Bräutigams",
-    "wed3": "Braut hält ihren Strauß und ihre Schuhe",
+    "portraits": "Junger Mann mit grüner Jacke und Cap in der Innenstadt",
+    "wed1": "Die Braut umarmt den Bräutigam von hinten, den Brautstrauß in der Hand",
+    "wed3": "Braut mit Brautstrauß und Brautschuhen in der Hand",
     "wed4": "Lächelndes Brautpaar, Wange an Wange",
     "wed6": "Brautpaar, Stirn an Stirn",
-    "wed7": "Der Bräutigam hält die Braut im Wald eng an sich"
+    "wed7": "Der Bräutigam hält die Braut im Wald fest im Arm"
   }
 }

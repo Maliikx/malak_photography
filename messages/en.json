@@ -11,8 +11,7 @@
     "seeWork": "See the work",
     "scrollToBook": "Scroll to book",
     "basedIn": "Based in Germany",
-    "photography": "graphy",
-    "loading": "Loading memories",
+    "loading": "Loading memories …",
     "menu": "Menu",
     "close": "Close",
     "home": "Malak Photography, home",
@@ -85,8 +84,8 @@
   "album": {
     "metaDescription": "{title}: {category} by Malak Photography.",
     "back": "All work",
-    "previous": "Previous",
-    "next": "Next",
+    "previous": "Previous album",
+    "next": "Next album",
     "more": "More albums",
     "open": "Open photo {n} of {total}",
     "alt": "{title} — photo {n}"

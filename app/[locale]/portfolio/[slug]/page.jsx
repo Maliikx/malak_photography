@@ -9,6 +9,10 @@ import AnimatedLine from "@/components/AnimatedLine";
 
 export const dynamicParams = false;
 
+// Known categories are translated; other category folders show their name.
+const categoryLabel = (t, c) =>
+  !c ? null : t.has(`categories.${c}`) ? t(`categories.${c}`) : c.replace(/[-_]+/g, " ");
+
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => albums.map((a) => ({ locale, slug: a.slug })));
 }
@@ -18,10 +22,10 @@ export async function generateMetadata({ params }) {
   const album = getAlbum(slug);
   if (!album) return {};
   const t = await getTranslations({ locale });
-  const category = t.has(`categories.${album.category}`) ? t(`categories.${album.category}`) : album.category;
+  const category = categoryLabel(t, album.category);
   return {
     title: album.title,
-    description: t("album.metaDescription", { title: album.title, category }),
+    description: category ? t("album.metaDescription", { title: album.title, category }) : t("portfolio.metaDescription"),
     alternates: pageAlternates(locale, `/portfolio/${slug}`),
     openGraph: { images: [album.cover.src] },
   };
@@ -33,7 +37,7 @@ export default async function AlbumPage({ params }) {
   const album = getAlbum(slug);
   if (!album) notFound();
   const t = await getTranslations();
-  const category = t.has(`categories.${album.category}`) ? t(`categories.${album.category}`) : album.category;
+  const category = categoryLabel(t, album.category);
 
   const i = albums.indexOf(album);
   const prev = albums[(i - 1 + albums.length) % albums.length];
@@ -47,7 +51,8 @@ export default async function AlbumPage({ params }) {
         </Link>
         <h1 className="text-5xl sm:text-7xl lg:text-8xl font-light uppercase leading-none">{album.title}</h1>
         <p className="text-xs uppercase tracking-[0.18em] text-white/55">
-          {category} · {t("portfolio.photos", { count: album.images.length })}
+          {category && `${category} · `}
+          {t("portfolio.photos", { count: album.images.length })}
         </p>
         <AnimatedLine />
       </header>
