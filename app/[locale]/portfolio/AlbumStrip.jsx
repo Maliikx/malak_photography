@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { SIZES } from "../data/photos";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { SIZES } from "@/app/data/photos";
 import Reveal from "@/components/Reveal";
 
 // Editorial rhythm for the 5-photo preview strip on large screens.
@@ -17,11 +18,12 @@ const LAYOUT = [
 // Album preview. On large screens all 5 photos fit in a row; below that the
 // strip scrolls sideways, so it gets an edge fade, a "Swipe" hint, a position
 // bar and a one-time nudge to make that obvious.
-export default function AlbumStrip({ session }) {
+export default function AlbumStrip({ album }) {
+  const t = useTranslations();
   const scrollRef = useRef(null);
   const [pos, setPos] = useState({ progress: 0, ratio: 1, interacted: false });
   const [nudge, setNudge] = useState(false);
-  const images = session.images.slice(0, 5);
+  const images = album.images.slice(0, 5);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -67,8 +69,8 @@ export default function AlbumStrip({ session }) {
       <div className="relative -mx-5 sm:-mx-10 lg:mx-0">
         <Link
           ref={scrollRef}
-          href={`/portfolio/${session.id}`}
-          aria-label={`Open album ${session.title}`}
+          href={`/portfolio/${album.slug}`}
+          aria-label={t("portfolio.openAlbum", { title: album.title })}
           className="group/strip px-5 sm:px-10 lg:px-0 flex overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-px-5 sm:scroll-px-10 no-scrollbar"
         >
           <div
@@ -83,8 +85,8 @@ export default function AlbumStrip({ session }) {
                 className={`relative shrink-0 w-[58vw] sm:w-[34vw] ${LAYOUT[i]} aspect-[2/3] snap-start border-4 border-white bg-white overflow-hidden lg:transition-opacity lg:group-hover/strip:opacity-60 lg:hover:!opacity-100`}
               >
                 <Image
-                  src={img.src}
-                  alt={img.alt}
+                  src={img}
+                  alt={t("album.alt", { title: album.title, n: i + 1 })}
                   fill
                   sizes={SIZES.strip}
                   placeholder="blur"
@@ -95,9 +97,9 @@ export default function AlbumStrip({ session }) {
             {/* Last card on small screens: a clear way into the album */}
             <span className="lg:hidden shrink-0 w-[40vw] sm:w-[24vw] aspect-[2/3] snap-start flex flex-col items-center justify-center gap-2 border border-white/30 text-center text-sm uppercase tracking-wider">
               <span className="text-2xl">→</span>
-              View all
+              {t("portfolio.viewAll")}
               <br />
-              {session.images.length} photos
+              {t("portfolio.photos", { count: album.images.length })}
             </span>
           </div>
         </Link>
@@ -115,7 +117,7 @@ export default function AlbumStrip({ session }) {
       {scrollable && (
         <div aria-hidden="true" className="lg:hidden flex items-center gap-4 text-xs uppercase tracking-[0.18em] text-white/60">
           <span className={`flex items-center gap-2 transition-opacity duration-500 ${pos.interacted ? "opacity-0" : "opacity-100"}`}>
-            Swipe
+            {t("portfolio.swipe")}
             <span className="inline-block" style={{ animation: "swipe-hint 1.6s ease-in-out infinite" }}>→</span>
           </span>
           <span className="relative h-px flex-1 bg-white/20 overflow-hidden">

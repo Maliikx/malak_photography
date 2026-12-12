@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { photos as p, SIZES } from "@/app/data/photos";
@@ -11,16 +12,17 @@ import BookingButton from "../BookingButton";
 gsap.registerPlugin(ScrollTrigger);
 
 const SLIDES = [
-  { ...p.wed4, label: "Weddings" },
-  { ...p.port2, label: "Portraits" },
-  { ...p.fashion, label: "Fashion" },
-  { ...p.opt3, label: "Couples" },
-  { ...p.portraits, label: "Street" },
-  { ...p.wed7, label: "Weddings" },
-];
+  { key: "wed4", label: "weddings" },
+  { key: "port2", label: "portraits" },
+  { key: "fashion", label: "fashion" },
+  { key: "opt3", label: "couples" },
+  { key: "portraits", label: "street" },
+  { key: "wed7", label: "weddings" },
+].map((s) => ({ ...s, src: p[s.key] }));
 const INTERVAL = 4200;
 
 export default function Hero() {
+  const t = useTranslations();
   const root = useRef(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -68,7 +70,7 @@ export default function Hero() {
   return (
     <section
       ref={root}
-      aria-label="Introduction"
+      aria-label={t("hero.label")}
       className="relative h-svh min-h-[560px] w-full overflow-hidden"
     >
       {/* Ambient background: a tiny, heavily blurred copy of the current photo */}
@@ -89,20 +91,20 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,.85)_100%)]" />
       </div>
 
-      <div className="relative h-full flex flex-col items-center justify-center gap-6 px-5 pt-20 pb-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-end lg:gap-12 lg:px-28 lg:pb-[max(4rem,calc((100svh-68svh)/2))] lg:pt-0">
+      <div className="relative h-full flex flex-col items-center justify-center gap-6 px-5 pt-20 pb-24 sm:pb-16 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-end lg:gap-12 lg:px-28 lg:pb-[max(4rem,calc((100svh-68svh)/2))] lg:pt-0">
         {/* Left: headline (desktop) */}
         <div className="hidden lg:flex flex-col gap-5 self-end max-w-sm">
-          <span className="hero-fade eyebrow">Photographer — Germany</span>
+          <span className="hero-fade eyebrow">{t("hero.eyebrow")}</span>
           <h1 className="text-4xl xl:text-5xl leading-[1.05] font-light">
-            <span className="hero-line block overflow-hidden"><span>Weddings, portraits</span></span>
-            <span className="hero-line block overflow-hidden"><span>&amp; the moments</span></span>
-            <span className="hero-line block overflow-hidden"><span className="italic">in between.</span></span>
+            <span className="hero-line block overflow-hidden"><span>{t("hero.line1")}</span></span>
+            <span className="hero-line block overflow-hidden"><span>{t("hero.line2")}</span></span>
+            <span className="hero-line block overflow-hidden"><span className="italic">{t("hero.line3")}</span></span>
           </h1>
         </div>
 
         {/* Centre: the viewfinder */}
         <div className="hero-stage relative">
-          <div className="hero-shutter relative h-[min(60svh,115vw)] lg:h-[68svh] aspect-[2/3] overflow-hidden bg-neutral-900">
+          <div className="hero-shutter relative h-[min(52svh,115vw)] sm:h-[min(58svh,115vw)] lg:h-[68svh] aspect-[2/3] overflow-hidden bg-neutral-900">
             {SLIDES.map((s, i) => (
               <div
                 key={i}
@@ -112,7 +114,7 @@ export default function Hero() {
               >
                 <Image
                   src={s.src}
-                  alt={s.alt}
+                  alt={t(`alt.${s.key}`)}
                   fill
                   sizes={SIZES.hero}
                   priority={i === 0}
@@ -141,7 +143,7 @@ export default function Hero() {
 
           {/* Caption + progress segments */}
           <div className="hero-fade mt-3 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-white/70">
-            <span aria-live="polite">{current.label}</span>
+            <span aria-live="polite">{t(`hero.slides.${current.label}`)}</span>
             <span className="tabular-nums">
               {String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
             </span>
@@ -152,7 +154,7 @@ export default function Hero() {
                 key={i}
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`Show photo ${i + 1}: ${s.label}`}
+                aria-label={t("hero.showPhoto", { n: i + 1, label: t(`hero.slides.${s.label}`) })}
                 className="group relative h-4 flex-1 cursor-pointer"
               >
                 <span className="absolute inset-x-0 top-1/2 h-px bg-white/25 group-hover:bg-white/50" />
@@ -173,9 +175,9 @@ export default function Hero() {
         </div>
 
         {/* Mobile headline */}
-        <h1 className="lg:hidden text-center text-2xl sm:text-3xl font-light leading-tight">
-          <span className="hero-line block overflow-hidden"><span>Weddings, portraits &amp;</span></span>
-          <span className="hero-line block overflow-hidden"><span className="italic">the moments in between.</span></span>
+        <h1 className="lg:hidden [@media(max-height:620px)]:hidden text-center text-2xl sm:text-3xl font-light leading-tight">
+          <span className="hero-line block overflow-hidden"><span>{t("hero.mobile1")}</span></span>
+          <span className="hero-line block overflow-hidden"><span className="italic">{t("hero.mobile2")}</span></span>
         </h1>
 
         {/* Right: calls to action */}
@@ -184,13 +186,13 @@ export default function Hero() {
             className="bg-accent text-black uppercase font-semibold text-sm tracking-wider px-6 py-3"
             hoverStyle="bg-white text-black"
           >
-            Book a session
+            {t("common.bookSession")}
           </BookingButton>
           <Link
             href="/portfolio"
             className="group text-sm uppercase tracking-wider text-white/80 hover:text-white"
           >
-            See the work{" "}
+            {t("common.seeWork")}{" "}
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
@@ -198,7 +200,7 @@ export default function Hero() {
 
       {/* Scroll cue */}
       <div className="hero-fade hidden sm:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/60 lg:hidden">
-        Scroll
+        {t("hero.scroll")}
         <span className="block h-10 w-px bg-white/70" style={{ animation: "scroll-cue 2.2s ease-in-out infinite" }} />
       </div>
     </section>

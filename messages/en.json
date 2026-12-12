@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "Malak Photography — Wedding & Portrait Photographer in Germany",
+    "description": "Malak Omar is a photographer based in Germany capturing weddings, portraits, events and fashion with a natural, documentary style. Book your session online.",
+    "ogLocale": "en_US"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "bookSession": "Book a session",
+    "bookNow": "Book now",
+    "seeWork": "See the work",
+    "scrollToBook": "Scroll to book",
+    "basedIn": "Based in Germany",
+    "photography": "graphy",
+    "loading": "Loading memories",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Malak Photography, home",
+    "language": "Language",
+    "switchTo": "Auf Deutsch ansehen"
+  },
+  "nav": {
+    "label": "Site menu",
+    "home": "Home",
+    "portfolio": "Portfolio",
+    "about": "About"
+  },
+  "categories": {
+    "all": "All",
+    "weddings": "Weddings",
+    "portraits": "Portraits",
+    "events": "Events",
+    "fashion": "Fashion",
+    "commercial": "Commercial"
+  },
+  "hero": {
+    "label": "Introduction",
+    "eyebrow": "Photographer — Germany",
+    "line1": "Weddings, portraits",
+    "line2": "& the moments",
+    "line3": "in between.",
+    "mobile1": "Weddings, portraits &",
+    "mobile2": "the moments in between.",
+    "scroll": "Scroll",
+    "showPhoto": "Show photo {n}: {label}",
+    "slides": {
+      "weddings": "Weddings",
+      "portraits": "Portraits",
+      "fashion": "Fashion",
+      "couples": "Couples",
+      "street": "Street"
+    }
+  },
+  "services": {
+    "eyebrow": "(01) — Services",
+    "title": "What I photograph",
+    "full": "Full portfolio",
+    "explore": "Explore",
+    "events": {
+      "title": "Events",
+      "text": "Birthdays, engagements, launches and get-togethers. Candid coverage of the atmosphere, the details and the people."
+    },
+    "weddings": {
+      "title": "Weddings",
+      "text": "From getting ready to the last dance. Natural storytelling of your day, with time set aside for relaxed couple portraits."
+    },
+    "portraits": {
+      "title": "Portraits",
+      "text": "Individual, couple, family and fashion portraits, on location around Germany or wherever feels like you."
+    }
+  },
+  "portfolio": {
+    "metaTitle": "Portfolio",
+    "metaDescription": "Weddings, portraits, fashion and commercial work by Malak Photography.",
+    "eyebrow": "(Portfolio)",
+    "title": "Selected work",
+    "filter": "Filter by category",
+    "photos": "{count} photos",
+    "viewAlbum": "View album",
+    "openAlbum": "Open album {title}",
+    "swipe": "Swipe",
+    "viewAll": "View all",
+    "empty": "No albums in this category yet."
+  },
+  "album": {
+    "metaDescription": "{title}: {category} by Malak Photography.",
+    "back": "All work",
+    "previous": "Previous",
+    "next": "Next",
+    "more": "More albums",
+    "open": "Open photo {n} of {total}",
+    "alt": "{title} — photo {n}"
+  },
+  "lightbox": {
+    "label": "{title}, photo {n} of {total}",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo"
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "Meet Malak Omar, a wedding, portrait and event photographer based in Germany.",
+    "eyebrow": "(About me)",
+    "p1": "a photographer based in Germany with a love for honest, unposed moments. I photograph weddings, portraits, events and fashion, always looking for the quiet in-between seconds that tell the real story.",
+    "p2": "My aim is simple: you relax, and I take care of the rest, so the pictures feel like you and not like a photoshoot.",
+    "how": "How it works",
+    "steps": {
+      "1": {
+        "title": "Say hello",
+        "text": "Book a call or a session online, or just send a message. Tell me what you have in mind."
+      },
+      "2": {
+        "title": "Plan together",
+        "text": "We pick the place, the time and the light, and talk through the moments that matter to you."
+      },
+      "3": {
+        "title": "The shoot",
+        "text": "Relaxed and unhurried. Little posing, lots of real moments."
+      },
+      "4": {
+        "title": "Your gallery",
+        "text": "A carefully edited online gallery, ready to download, print and share."
+      }
+    }
+  },
+  "footer": {
+    "line1": "Your local photographer is",
+    "line2": "one click away!",
+    "instagram": "Instagram",
+    "phone": "Phone",
+    "email": "Email",
+    "credit": "Developed & Designed by"
+  },
+  "notFound": {
+    "title": "Out of frame.",
+    "text": "This page doesn’t exist, but the portfolio does."
+  },
+  "alt": {
+    "coupleBlueDress": "Couple posing, she wears a long blue dress",
+    "fashion": "Woman in a camel coat at a lit-up Christmas market",
+    "opt1": "Small bouquet on a café table",
+    "opt2": "Orange roses in a glass vase by the window",
+    "opt3": "Couple wrapped in a blanket, embracing",
+    "opt4": "Glasses hanging above a festive bar",
+    "port2": "Red-haired woman in a scarf looking up",
+    "portraits": "Young man in a green jacket and cap on a city street",
+    "wed1": "Bride's hands holding a bouquet behind the groom's back",
+    "wed3": "Bride holding her bouquet and heels",
+    "wed4": "Smiling bride and groom, cheek to cheek",
+    "wed6": "Bride and groom foreheads together",
+    "wed7": "Groom holding the bride close in the forest"
+  }
+}

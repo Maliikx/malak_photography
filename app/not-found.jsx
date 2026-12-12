@@ -1,14 +1,15 @@
-import Link from "next/link";
+import "./globals.css";
 
-export default function NotFound() {
+// Fallback for paths the language middleware does not handle.
+export default function RootNotFound() {
   return (
-    <div className="page min-h-[70svh] flex flex-col items-start justify-center gap-6">
-      <span className="eyebrow">(404)</span>
-      <h1 className="text-5xl sm:text-7xl font-light">Out of frame.</h1>
-      <p className="text-white/70">This page doesn’t exist, but the portfolio does.</p>
-      <Link href="/portfolio" className="border border-white px-5 py-3 uppercase text-sm tracking-wider hover:bg-white hover:text-black transition-colors">
-        See the work →
-      </Link>
-    </div>
+    <html lang="de">
+      <body className="bg-black text-white min-h-svh flex flex-col items-center justify-center gap-6 font-sans">
+        <h1 className="text-4xl font-light">404</h1>
+        <a href="/" className="border border-white px-5 py-3 uppercase text-sm tracking-wider">
+          Malak Photography
+        </a>
+      </body>
+    </html>
   );
 }

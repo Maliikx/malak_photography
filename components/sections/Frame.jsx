@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
+import LanguageSwitcher from "../LanguageSwitcher";
 import gsap from "gsap";
 import Menu from "../Menu";
 import MalaksLogo from "./MalaksLogo";
@@ -33,6 +34,7 @@ function Frame() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const logoRef = useRef(null);
   const pathname = usePathname();
+  const t = useTranslations("common");
 
   // The signature starts big in the centre (it is the loading screen's logo),
   // then flies into the corner the moment loading finishes, on every page.
@@ -69,17 +71,20 @@ function Frame() {
     <>
       <Menu isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
-      <button
-        type="button"
-        onClick={() => setIsMenuOpen((o) => !o)}
-        aria-expanded={isMenuOpen}
-        aria-controls="site-menu"
-        className={`fixed z-8 top-3 right-3 sm:top-5 sm:right-5 w-16 h-12 sm:w-20 sm:h-20 border-r-3 border-t-3 border-white flex items-center justify-center text-sm sm:text-base cursor-pointer transition-colors duration-300 ${
-          isMenuOpen ? "bg-white text-black" : "hover:bg-white/10"
-        }`}
-      >
-        {isMenuOpen ? "Close" : "Menu"}
-      </button>
+      <div className="fixed z-8 top-3 right-3 sm:top-5 sm:right-5 flex items-stretch gap-2 sm:gap-4">
+        <LanguageSwitcher />
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((o) => !o)}
+          aria-expanded={isMenuOpen}
+          aria-controls="site-menu"
+          className={`min-w-16 px-2 h-12 sm:min-w-20 sm:h-20 border-r-3 border-t-3 border-white flex items-center justify-center text-sm sm:text-base cursor-pointer transition-colors duration-300 ${
+            isMenuOpen ? "bg-white text-black" : "hover:bg-white/10"
+          }`}
+        >
+          {isMenuOpen ? t("close") : t("menu")}
+        </button>
+      </div>
 
       <div className="fixed z-6 inset-0 pointer-events-none">
         <div ref={logoRef} className="site-logo" data-centered="true">
@@ -88,7 +93,7 @@ function Frame() {
 
         <Link
           href="/"
-          aria-label="Malak Photography, home"
+          aria-label={t("home")}
           className="fixed top-3 left-3 sm:top-5 sm:left-5 w-32 h-16 sm:w-44 sm:h-20 pointer-events-auto"
         />
 
@@ -97,7 +102,7 @@ function Frame() {
         <div
           className={`${corner} bottom-3 left-3 sm:bottom-5 sm:left-5 border-l-3 border-b-3 flex items-center pl-2 sm:pl-3 text-[10px] sm:text-xs leading-tight mix-blend-difference`}
         >
-          Based in Germany
+          {t("basedIn")}
         </div>
         <div className="hidden sm:flex fixed bottom-4 inset-x-0 justify-center text-sm mix-blend-difference">
           <span>

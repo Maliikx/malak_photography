@@ -1,12 +1,15 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { SIZES } from "../../data/photos";
+import { useTranslations } from "next-intl";
+import { SIZES } from "@/app/data/photos";
 import Reveal from "@/components/Reveal";
 import Lightbox from "@/components/Lightbox";
 
 export default function AlbumGallery({ images, title }) {
+  const t = useTranslations("album");
   const [open, setOpen] = useState(null);
+  const alt = (i) => t("alt", { title, n: i + 1 });
 
   return (
     <>
@@ -16,12 +19,12 @@ export default function AlbumGallery({ images, title }) {
             <button
               type="button"
               onClick={() => setOpen(i)}
-              aria-label={`Open photo ${i + 1} of ${images.length}`}
+              aria-label={t("open", { n: i + 1, total: images.length })}
               className="group relative block w-full overflow-hidden bg-neutral-900 cursor-zoom-in"
             >
               <Image
-                src={img.src}
-                alt={img.alt}
+                src={img}
+                alt={alt(i)}
                 sizes={SIZES.album}
                 placeholder="blur"
                 className="w-full h-auto transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
@@ -31,7 +34,7 @@ export default function AlbumGallery({ images, title }) {
         ))}
       </div>
       {open !== null && (
-        <Lightbox images={images} index={open} onIndex={setOpen} onClose={() => setOpen(null)} title={title} />
+        <Lightbox images={images} alt={alt} index={open} onIndex={setOpen} onClose={() => setOpen(null)} title={title} />
       )}
     </>
   );

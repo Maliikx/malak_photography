@@ -1,18 +1,19 @@
 "use client";
 import { useEffect, useRef } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import BookingButton from "./BookingButton";
 import { CONTACT } from "@/app/data/contact";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/about", label: "About" },
+  { href: "/", key: "home" },
+  { href: "/portfolio", key: "portfolio" },
+  { href: "/about", key: "about" },
 ];
 
 const Menu = ({ isMenuOpen, setIsMenuOpen }) => {
   const pathname = usePathname();
+  const t = useTranslations();
   const firstLinkRef = useRef(null);
 
   useEffect(() => {
@@ -42,7 +43,7 @@ const Menu = ({ isMenuOpen, setIsMenuOpen }) => {
       id="site-menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Site menu"
+      aria-label={t("nav.label")}
       inert={!isMenuOpen}
       className={`fixed inset-0 z-7 bg-black/70 backdrop-blur-2xl transition-opacity duration-500 ${
         isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
@@ -50,7 +51,7 @@ const Menu = ({ isMenuOpen, setIsMenuOpen }) => {
     >
       <nav className="page h-full flex flex-col justify-between pb-16 sm:pb-24 lg:pb-16">
         <ul className="flex flex-col items-end uppercase text-5xl sm:text-7xl lg:text-8xl leading-[1.05]">
-          {links.map(({ href, label }, i) => {
+          {links.map(({ href, key }, i) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <li key={href} className="overflow-hidden">
@@ -65,7 +66,7 @@ const Menu = ({ isMenuOpen, setIsMenuOpen }) => {
                     <span className="text-xs sm:text-sm align-top mr-2 text-white/40 tabular-nums">
                       0{i + 1}
                     </span>
-                    {label}
+                    {t(`nav.${key}`)}
                   </span>
                 </Link>
               </li>
@@ -77,10 +78,10 @@ const Menu = ({ isMenuOpen, setIsMenuOpen }) => {
           <div className="overflow-hidden">
             <span {...line(links.length)}>
               <BookingButton
-                className="uppercase text-5xl sm:text-7xl lg:text-9xl text-accent"
+                className="uppercase text-[clamp(2.5rem,11vw,8rem)] text-accent"
                 hoverStyle="text-white"
               >
-                Book now
+                {t("common.bookNow")}
               </BookingButton>
             </span>
           </div>

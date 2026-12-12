@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "Malak Photography – Hochzeits- & Porträtfotografin in Deutschland",
+    "description": "Malak Omar ist Fotografin in Deutschland und hält Hochzeiten, Porträts, Events und Mode in einem natürlichen, dokumentarischen Stil fest. Buchen Sie Ihr Shooting bequem online.",
+    "ogLocale": "de_DE"
+  },
+  "common": {
+    "skip": "Zum Inhalt springen",
+    "bookSession": "Shooting buchen",
+    "bookNow": "Jetzt buchen",
+    "seeWork": "Arbeiten ansehen",
+    "scrollToBook": "Weiter scrollen zum Buchen",
+    "basedIn": "Aus Deutschland",
+    "photography": "grafie",
+    "loading": "Erinnerungen laden",
+    "menu": "Menü",
+    "close": "Schließen",
+    "home": "Malak Photography, Startseite",
+    "language": "Sprache",
+    "switchTo": "View in English"
+  },
+  "nav": {
+    "label": "Seitenmenü",
+    "home": "Start",
+    "portfolio": "Portfolio",
+    "about": "Über mich"
+  },
+  "categories": {
+    "all": "Alle",
+    "weddings": "Hochzeiten",
+    "portraits": "Porträts",
+    "events": "Events",
+    "fashion": "Mode",
+    "commercial": "Business"
+  },
+  "hero": {
+    "label": "Einleitung",
+    "eyebrow": "Fotografin — Deutschland",
+    "line1": "Hochzeiten, Porträts",
+    "line2": "& die Momente",
+    "line3": "dazwischen.",
+    "mobile1": "Hochzeiten, Porträts &",
+    "mobile2": "die Momente dazwischen.",
+    "scroll": "Scrollen",
+    "showPhoto": "Foto {n} anzeigen: {label}",
+    "slides": {
+      "weddings": "Hochzeiten",
+      "portraits": "Porträts",
+      "fashion": "Mode",
+      "couples": "Paare",
+      "street": "Street"
+    }
+  },
+  "services": {
+    "eyebrow": "(01) — Leistungen",
+    "title": "Was ich fotografiere",
+    "full": "Zum Portfolio",
+    "explore": "Entdecken",
+    "events": {
+      "title": "Events",
+      "text": "Geburtstage, Verlobungen, Firmenfeiern und besondere Anlässe. Unaufdringliche Begleitung, die Atmosphäre, Details und Menschen einfängt."
+    },
+    "weddings": {
+      "title": "Hochzeiten",
+      "text": "Vom Getting Ready bis zum letzten Tanz. Natürliches Storytelling Ihres Tages – mit Zeit für entspannte Paarporträts."
+    },
+    "portraits": {
+      "title": "Porträts",
+      "text": "Einzel-, Paar-, Familien- und Fashion-Porträts – an schönen Orten in ganz Deutschland oder dort, wo Sie sich wohlfühlen."
+    }
+  },
+  "portfolio": {
+    "metaTitle": "Portfolio",
+    "metaDescription": "Hochzeiten, Porträts, Mode und Business-Fotografie von Malak Photography.",
+    "eyebrow": "(Portfolio)",
+    "title": "Ausgewählte Arbeiten",
+    "filter": "Nach Kategorie filtern",
+    "photos": "{count} Fotos",
+    "viewAlbum": "Album ansehen",
+    "openAlbum": "Album {title} öffnen",
+    "swipe": "Wischen",
+    "viewAll": "Alle ansehen",
+    "empty": "In dieser Kategorie gibt es noch keine Alben."
+  },
+  "album": {
+    "metaDescription": "{title}: {category} von Malak Photography.",
+    "back": "Alle Arbeiten",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "more": "Weitere Alben",
+    "open": "Foto {n} von {total} öffnen",
+    "alt": "{title} – Foto {n}"
+  },
+  "lightbox": {
+    "label": "{title}, Foto {n} von {total}",
+    "close": "Schließen",
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto"
+  },
+  "about": {
+    "metaTitle": "Über mich",
+    "metaDescription": "Lernen Sie Malak Omar kennen – Fotografin für Hochzeiten, Porträts und Events in Deutschland.",
+    "eyebrow": "(Über mich)",
+    "p1": "Fotografin aus Deutschland mit einer Vorliebe für ehrliche, ungestellte Momente. Ich fotografiere Hochzeiten, Porträts, Events und Mode und suche dabei immer nach den stillen Sekunden dazwischen, die die eigentliche Geschichte erzählen.",
+    "p2": "Mein Ziel ist einfach: Sie entspannen sich, und ich kümmere mich um den Rest – damit sich die Bilder nach Ihnen anfühlen und nicht nach einem Fotoshooting.",
+    "how": "So läuft es ab",
+    "steps": {
+      "1": {
+        "title": "Kontakt aufnehmen",
+        "text": "Buchen Sie online ein Gespräch oder ein Shooting oder schreiben Sie mir einfach eine Nachricht. Erzählen Sie mir, was Sie sich vorstellen."
+      },
+      "2": {
+        "title": "Gemeinsam planen",
+        "text": "Wir wählen Ort, Zeit und Licht und besprechen die Momente, die Ihnen wichtig sind."
+      },
+      "3": {
+        "title": "Das Shooting",
+        "text": "Entspannt und ohne Zeitdruck. Wenig Posing, viele echte Momente."
+      },
+      "4": {
+        "title": "Ihre Galerie",
+        "text": "Eine sorgfältig bearbeitete Online-Galerie, bereit zum Herunterladen, Drucken und Teilen."
+      }
+    }
+  },
+  "footer": {
+    "line1": "Ihre Fotografin vor Ort ist nur",
+    "line2": "einen Klick entfernt!",
+    "instagram": "Instagram",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "credit": "Developed & Designed by"
+  },
+  "notFound": {
+    "title": "Nicht im Bild.",
+    "text": "Diese Seite gibt es nicht – das Portfolio aber schon."
+  },
+  "alt": {
+    "coupleBlueDress": "Paar beim Posieren, sie trägt ein langes blaues Kleid",
+    "fashion": "Frau im camelfarbenen Mantel auf einem beleuchteten Weihnachtsmarkt",
+    "opt1": "Kleiner Blumenstrauß auf einem Cafétisch",
+    "opt2": "Orangefarbene Rosen in einer Glasvase am Fenster",
+    "opt3": "Paar in eine Decke gehüllt, in enger Umarmung",
+    "opt4": "Gläser hängen über einer festlichen Bar",
+    "port2": "Rothaarige Frau mit Schal blickt nach oben",
+    "portraits": "Junger Mann mit grüner Jacke und Cap in einer Stadtstraße",
+    "wed1": "Die Hände der Braut halten den Strauß hinter dem Rücken des Bräutigams",
+    "wed3": "Braut hält ihren Strauß und ihre Schuhe",
+    "wed4": "Lächelndes Brautpaar, Wange an Wange",
+    "wed6": "Brautpaar, Stirn an Stirn",
+    "wed7": "Der Bräutigam hält die Braut im Wald eng an sich"
+  }
+}

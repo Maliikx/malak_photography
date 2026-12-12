@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { getImageProps } from "next/image";
+import { useTranslations } from "next-intl";
 import gsap from "gsap";
 import { markAppReady } from "@/lib/appReady";
-import sessions from "@/app/data/sessions";
+import albums from "@/app/data/albums";
 import { SIZES } from "@/app/data/photos";
 
 const MIN_MS = 1200; // long enough for the signature to draw, short enough to feel instant
@@ -44,8 +45,8 @@ function warmUp() {
       img.loading = "eager";
     });
     const seen = new Set();
-    sessions.forEach((s) =>
-      s.images.slice(0, 5).forEach(({ src }) => {
+    albums.forEach((a) =>
+      a.images.slice(0, 5).forEach((src) => {
         if (seen.has(src.src)) return;
         seen.add(src.src);
         const { props } = getImageProps({ src, alt: "", sizes: SIZES.strip });
@@ -60,6 +61,7 @@ function warmUp() {
 }
 
 export default function Preloader() {
+  const t = useTranslations("common");
   const rootRef = useRef(null);
   const countRef = useRef(null);
   const barRef = useRef(null);
@@ -151,7 +153,7 @@ export default function Preloader() {
         data-fade
         className="absolute right-8 bottom-24 sm:right-32 sm:bottom-10 text-right"
       >
-        <span className="eyebrow block mb-1">Loading memories</span>
+        <span className="eyebrow block mb-1">{t("loading")}</span>
         <span
           ref={countRef}
           className="block font-light tabular-nums leading-none text-6xl sm:text-8xl"

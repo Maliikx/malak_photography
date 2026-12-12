@@ -2,9 +2,11 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 // Full-screen photo viewer: arrows / swipe to navigate, Esc to close.
-export default function Lightbox({ images, index, onIndex, onClose, title }) {
+export default function Lightbox({ images, alt, index, onIndex, onClose, title }) {
+  const t = useTranslations("lightbox");
   const touch = useRef(null);
   const closeRef = useRef(null);
   const n = images.length;
@@ -40,7 +42,7 @@ export default function Lightbox({ images, index, onIndex, onClose, title }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${title}, photo ${index + 1} of ${n}`}
+      aria-label={t("label", { title, n: index + 1, total: n })}
       className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex flex-col"
       onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -53,7 +55,7 @@ export default function Lightbox({ images, index, onIndex, onClose, title }) {
           {String(index + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </span>
         <button ref={closeRef} type="button" onClick={onClose} className="cursor-pointer px-3 py-2 hover:text-accent">
-          Close ✕
+          {t("close")} ✕
         </button>
       </div>
 
@@ -61,8 +63,8 @@ export default function Lightbox({ images, index, onIndex, onClose, title }) {
         {[...new Set(visible)].map((i) => (
           <Image
             key={i}
-            src={images[i].src}
-            alt={images[i].alt}
+            src={images[i]}
+            alt={alt(i)}
             fill
             sizes="100vw"
             placeholder="blur"
@@ -75,7 +77,7 @@ export default function Lightbox({ images, index, onIndex, onClose, title }) {
       <button
         type="button"
         onClick={() => go(-1)}
-        aria-label="Previous photo"
+        aria-label={t("previous")}
         className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center text-2xl cursor-pointer hover:text-accent"
       >
         ←
@@ -83,7 +85,7 @@ export default function Lightbox({ images, index, onIndex, onClose, title }) {
       <button
         type="button"
         onClick={() => go(1)}
-        aria-label="Next photo"
+        aria-label={t("next")}
         className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center text-2xl cursor-pointer hover:text-accent"
       >
         →
